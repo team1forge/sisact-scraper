@@ -299,9 +299,10 @@ class PantallaCarga:
 
         c.tag_bind("boton", "<Enter>", lambda _: resaltar(True))
         c.tag_bind("boton", "<Leave>", lambda _: resaltar(False))
-        c.tag_bind("boton", "<ButtonRelease-1>", lambda _: root.destroy())
-        root.bind("<Return>", lambda _: root.destroy())
-        root.bind("<Escape>", lambda _: root.destroy())
+        # Solo se pide el cierre: destruir la ventana dentro de un evento del canvas hace abortar a Tcl 9
+        c.tag_bind("boton", "<ButtonRelease-1>", lambda _: self._cerrar.set())
+        root.bind("<Return>", lambda _: self._cerrar.set())
+        root.bind("<Escape>", lambda _: self._cerrar.set())
 
         alto = y + bh + 22
         c.create_rectangle(1, 1, W - 1, alto - 1, outline=BLANCO, width=2)
@@ -318,7 +319,7 @@ class PantallaCarga:
         with self._lock:
             terminado = self._estado.get("terminado")
         if terminado:
-            self._w["root"].destroy()
+            self._cerrar.set()                    # la destruye _tick, fuera de este evento
             return
         if self._deteniendo:
             return
