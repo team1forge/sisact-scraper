@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Variables de entorno / secretos
+.env
+.env.*
+
+# Perfiles de navegador de Selenium (cookies y sesión de SISACT)
+perfil_*/
+
+# Drivers descargados a mano
+chromedriver*
+msedgedriver*
+*.exe
+
+# Entrada y salida del lote de SIAC (datos de clientes)
+*.xlsx
+resultado_rucs*.csv
+
+# Logs y capturas de depuración
+*.log
+*.png
+*.html
+
+# Editores / SO
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+._*
