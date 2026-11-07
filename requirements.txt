@@ -1,5 +1,8 @@
-# Dependencias de toques_y_selenium.py (solo Windows)
+# Dependencias de sisactscraper.py (solo Windows)
 # Instalar con: pip install -r requirements.txt
 
-pywinauto>=0.6.8,<0.7    # automatización de la bandeja de Windows (instala comtypes y pywin32)
+pywinauto>=0.6.8,<0.7    # teclea las credenciales en el popup de Windows (instala comtypes y pywin32)
+pywin32>=306             # comprueba qué ventana tiene el foco antes de teclear
 selenium>=4.11,<5        # incluye Selenium Manager: descarga el driver de Edge/Chrome automáticamente
+webdriver-manager>=4,<5  # respaldo si el driver del PATH no coincide con el navegador
+keyring>=24,<26          # guarda la contraseña en el Administrador de credenciales de Windows
