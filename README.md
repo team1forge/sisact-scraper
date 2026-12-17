@@ -52,6 +52,13 @@ reg delete "HKCU\Software\Microsoft\Windows\CurrentVersion\Internet Settings\Zon
 
 ### 2. Guardar la contraseña en Windows
 
+Cada máquina usa su propio usuario de TIM (el mismo de Ivanti). Si no es `D79983538`, fíjalo una vez y abre una terminal nueva:
+
+```powershell
+setx SISACT_USUARIO D7xxxxxxx
+```
+
+
 ```
 python sisactscraper.py --guardar-password
 ```

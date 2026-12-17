@@ -63,7 +63,8 @@ TITULO_SISACT = "SISACT - Sistema de Activaciones"
 SITIOS = ((URL_PORTAL, ("portaldistribuidores.tim.com.pe", "portaldistribuidores")),
           (URL_SISACT, ("intranetsisact.tim.com.pe", "intranetsisact",
                         "limwebsisactv36.tim.com.pe", "*.tim.com.pe")))
-USUARIO = "D79983538"
+# Cada máquina entra con su propio usuario de TIM: se fija con  setx SISACT_USUARIO D7xxxxxxx
+USUARIO = os.environ.get("SISACT_USUARIO", "D79983538").strip()
 DOMINIO = "TIM"               # sin dominio, Windows presenta al usuario como una cuenta de este equipo
 OPCION = "sisact integrado"   # en minúsculas y sin signos
 RUTA_EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"   # aloja el modo IE
